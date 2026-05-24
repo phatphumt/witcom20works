@@ -1,13 +1,16 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { AssignmentForm } from '@/components/admin/AssignmentForm'
+import { TestForm } from '@/components/admin/TestForm'
+import { TestList } from '@/components/admin/TestList'
 import { ClassProgressCard } from '@/components/admin/ClassProgressCard'
 import { AdminAssignmentsList } from '@/components/admin/AdminAssignmentsList'
 import { logout } from '@/lib/actions/auth'
-import { LogOut, ClipboardList, Settings, Plus, Users, ListChecks, Calendar } from 'lucide-react'
+import { LogOut, ClipboardList, Settings, Plus, Users, ListChecks, Calendar, Bell } from 'lucide-react'
 import Link from 'next/link'
 import { SectionHeader } from '@/components/ui/section-header'
 import { Greeting } from '@/components/ui/greeting'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 
 export default async function AdminPage() {
   const cookieStore = await cookies()
@@ -72,24 +75,42 @@ export default async function AdminPage() {
 
       <main className="max-w-6xl mx-auto px-4 py-6 space-y-8">
         <Greeting name="ฝ่ายการเรียน" role="admin" />
-        <div className="flex flex-col xl:flex-row gap-6">
-          <section className="xl:w-[420px] shrink-0 space-y-3">
-            <SectionHeader icon={<Plus className="size-4" />} title="งานใหม่" />
-            <div className="bg-card border border-border rounded-2xl p-6">
-              <AssignmentForm />
-            </div>
-          </section>
-
-          <section className="flex-1 space-y-3 min-w-0">
-            <SectionHeader icon={<Users className="size-4" />} title="ภาพรวมชั้นเรียน" />
-            <ClassProgressCard />
-          </section>
-        </div>
+        <section className="flex-1 space-y-3 min-w-0">
+          <SectionHeader icon={<Users className="size-4" />} title="ภาพรวมชั้นเรียน" />
+          <ClassProgressCard />
+        </section>
 
         <section className="space-y-3">
-          <SectionHeader icon={<ListChecks className="size-4" />} title="งานทั้งหมด" />
-          <AdminAssignmentsList />
+          <SectionHeader icon={<ClipboardList className="size-4" />} title="จัดการงานและการสอบ" />
+          <Tabs defaultValue="assignments">
+            <TabsList>
+              <TabsTrigger value="assignments">งาน</TabsTrigger>
+              <TabsTrigger value="tests">การสอบ</TabsTrigger>
+            </TabsList>
+            <TabsContent value="assignments">
+              <div className="flex flex-col xl:flex-row gap-6 mt-4">
+                <div className="xl:w-[420px] shrink-0 bg-card border border-border rounded-2xl p-6">
+                  <AssignmentForm />
+                </div>
+                <div className="flex-1 bg-card border border-border rounded-2xl p-6">
+                  <AdminAssignmentsList />
+                </div>
+              </div>
+            </TabsContent>
+            <TabsContent value="tests">
+              <div className="flex flex-col xl:flex-row gap-6 mt-4">
+                <div className="xl:w-[420px] shrink-0 bg-card border border-border rounded-2xl p-6">
+                  <TestForm />
+                </div>
+                <div className="flex-1 bg-card border border-border rounded-2xl p-6">
+                  <TestList />
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
         </section>
+
+
       </main>
     </div>
   )

@@ -59,7 +59,7 @@ export function DatePickerButton({
           </button>
         }
       />
-      <PopoverContent align={align} className="p-0">
+      <PopoverContent align={align} className="p-0 bg-popover">
         <Calendar
           mode="single"
           selected={value}

@@ -6,9 +6,9 @@ import confetti from 'canvas-confetti'
 import { LogOut, X, CalendarDays, ChevronDown, Calendar } from 'lucide-react'
 import Link from 'next/link'
 import { AssignmentCard } from '@/components/student/AssignmentCard'
-import { SubjectFilter } from '@/components/student/SubjectFilter'
 import { StudentCalendar } from '@/components/student/StudentCalendar'
 import { MarkDoneHint } from '@/components/student/MarkDoneHint'
+import { TestReminderBanner } from '@/components/student/TestReminderBanner'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AnimatedNumber } from '@/components/ui/animated-number'
 import { Greeting } from '@/components/ui/greeting'
@@ -16,7 +16,7 @@ import { useProgress } from '@/lib/hooks/useProgress'
 import { useTimetable } from '@/lib/hooks/useTimetable'
 import { createClient } from '@/lib/supabase/client'
 import { useQuery } from '@tanstack/react-query'
-import { Assignment, StudentProgress } from '@/lib/types'
+import { Assignment, StudentProgress, Test } from '@/lib/types'
 import { logout } from '@/lib/actions/auth'
 
 function useAssignments() {
@@ -30,6 +30,21 @@ function useAssignments() {
         .order('due_date', { ascending: true })
       if (error) throw error
       return data as Assignment[]
+    },
+  })
+}
+
+function useTests() {
+  const supabase = createClient()
+  return useQuery({
+    queryKey: ['tests'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('tests')
+        .select('*')
+        .order('test_date', { ascending: true })
+      if (error) throw error
+      return data as Test[]
     },
   })
 }
@@ -84,6 +99,7 @@ export function DashboardClient({ studentId, studentName }: DashboardClientProps
 
   const { data: timetable } = useTimetable()
   const { data: assignments = [], isLoading: assignmentsLoading } = useAssignments()
+  const { data: tests = [] } = useTests()
   const { data: progressList = [], updateStatus } = useProgress(studentId)
 
   const subjects = timetable?.subjects ?? []
@@ -238,6 +254,7 @@ export function DashboardClient({ studentId, studentName }: DashboardClientProps
     <StudentCalendar
       assignments={assignments}
       subjects={subjects}
+      tests={tests}
       selected={selectedDate}
       onSelect={handleDateSelect}
     />
@@ -314,6 +331,7 @@ export function DashboardClient({ studentId, studentName }: DashboardClientProps
           role="student"
           subtitle="ไม่ว่าจะผ่านมากี่สนามสอบ แต่คำตอบก็ยังเป็นเธอ"
         />
+        <TestReminderBanner />
         <section className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {assignmentsLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
@@ -382,11 +400,16 @@ export function DashboardClient({ studentId, studentName }: DashboardClientProps
           <section className="space-y-5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               {visibleSubjects.length > 0 && (
-                <SubjectFilter
-                  subjects={visibleSubjects}
-                  selected={selectedSubject}
-                  onChange={setSelectedSubject}
-                />
+                <select
+                  value={selectedSubject ?? ''}
+                  onChange={(e) => setSelectedSubject(e.target.value || null)}
+                  className="bg-secondary border border-border rounded-xl h-9 px-3 text-sm text-foreground cursor-pointer"
+                >
+                  <option value="">ทุกวิชา</option>
+                  {visibleSubjects.map((s) => (
+                    <option key={s.id} value={s.id}>{s.name}</option>
+                  ))}
+                </select>
               )}
               {filterActive && (
                 <button

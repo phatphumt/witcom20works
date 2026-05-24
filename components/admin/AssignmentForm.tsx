@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo, useActionState, useRef } from 'react'
 import { motion, useAnimationControls } from 'framer-motion'
 import confetti from 'canvas-confetti'
+import { useQueryClient } from '@tanstack/react-query'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -20,7 +21,10 @@ function getDayName(date: Date) {
 }
 
 function formatDateInput(date: Date) {
-  return date.toISOString().split('T')[0]
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
 }
 
 function startOfDay(d: Date) {
@@ -46,6 +50,7 @@ export function AssignmentForm({
   const reduced = useReducedMotion()
   const submitControls = useAnimationControls()
   const lastSuccessRef = useRef<unknown>(null)
+  const queryClient = useQueryClient()
 
   const [assignedDate, setAssignedDate] = useState<Date>(() =>
     initial ? new Date(initial.assigned_date) : new Date(),
@@ -92,9 +97,16 @@ export function AssignmentForm({
         origin: { y: 0.8 },
         colors: ['#a78bfa', '#22c55e', '#fbbf24', '#ffffff'],
       })
+      setTitle('')
+      setDescription('')
+      setSelectedPeriod(null)
+      setResolvedSubject('')
+      setDueDate(undefined)
+      setAssignedDate(new Date())
     }
+    queryClient.invalidateQueries({ queryKey: ['progress-overview'] })
     onSuccess?.()
-  }, [state, reduced, submitControls, mode, onSuccess])
+  }, [state, reduced, submitControls, mode, onSuccess, queryClient])
 
   const subjects = timetable?.subjects ?? []
   const subjectMeta = useMemo(

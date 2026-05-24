@@ -46,6 +46,16 @@ export interface Timetable {
   }
 }
 
+export interface Test {
+  id: string
+  subject_id: string
+  title: string
+  description?: string
+  test_date: string
+  created_by: string
+  created_at: string
+}
+
 export interface Session {
   student_id: string
   is_admin: boolean

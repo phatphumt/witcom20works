@@ -208,55 +208,64 @@ export function AdminAssignmentsList() {
 
   return (
     <div className="space-y-4">
-      <div className="space-y-3">
-        <div className="relative">
-          <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="ค้นหางาน หรือวิชา..."
-            className="bg-secondary border-border placeholder:text-muted-foreground rounded-xl h-11 pl-10"
-          />
-        </div>
+      <motion.div
+        initial={reduced ? false : { opacity: 0, y: -6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className="space-y-3"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="ค้นหางาน หรือวิชา..."
+              className="bg-secondary border-border placeholder:text-muted-foreground rounded-xl h-11 pl-10"
+            />
+          </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <FilterPill
-            active={status === 'all'}
-            onClick={() => setStatus('all')}
-            reduced={reduced}
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value as Status)}
+            className="bg-secondary border border-border rounded-xl h-11 px-3 text-sm text-foreground cursor-pointer"
           >
-            {STATUS_LABELS.all}
-          </FilterPill>
-          <FilterPill
-            active={status === 'upcoming'}
-            onClick={() => setStatus('upcoming')}
-            reduced={reduced}
-          >
-            {STATUS_LABELS.upcoming}
-          </FilterPill>
-          <FilterPill
-            active={status === 'overdue'}
-            onClick={() => setStatus('overdue')}
-            tone="red"
-            reduced={reduced}
-          >
-            {STATUS_LABELS.overdue}
-          </FilterPill>
-          <FilterPill
-            active={status === 'completed'}
-            onClick={() => setStatus('completed')}
-            tone="emerald"
-            reduced={reduced}
-          >
-            {STATUS_LABELS.completed}
-          </FilterPill>
+            <option value="all">{STATUS_LABELS.all}</option>
+            <option value="upcoming">{STATUS_LABELS.upcoming}</option>
+            <option value="overdue">{STATUS_LABELS.overdue}</option>
+            <option value="completed">{STATUS_LABELS.completed}</option>
+          </select>
 
-          <span className="mx-1 h-5 w-px bg-border" />
+          {usedSubjects.length > 0 && (
+            <select
+              value={subjectId ?? ''}
+              onChange={(e) => setSubjectId(e.target.value || null)}
+              className="bg-secondary border border-border rounded-xl h-11 px-3 text-sm text-foreground cursor-pointer"
+            >
+              <option value="">ทุกวิชา</option>
+              {usedSubjects.map((s) => (
+                <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+          )}
+
+          {usedWeeks.length > 1 && (
+            <select
+              value={week ?? ''}
+              onChange={(e) => setWeek(e.target.value ? parseInt(e.target.value) : null)}
+              className="bg-secondary border border-border rounded-xl h-11 px-3 text-sm text-foreground cursor-pointer"
+            >
+              <option value="">ทุกสัปดาห์</option>
+              {usedWeeks.map((w) => (
+                <option key={w} value={w}>W{w}</option>
+              ))}
+            </select>
+          )}
 
           <button
             type="button"
             onClick={() => setSortDesc((v) => !v)}
-            className="inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-medium bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="bg-secondary border border-border rounded-xl h-11 px-3 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer inline-flex items-center gap-1"
             title={sortDesc ? 'ใหม่ที่สุดก่อน' : 'เก่าที่สุดก่อน'}
           >
             <ArrowUpDown className="size-3" />
@@ -267,69 +276,14 @@ export function AdminAssignmentsList() {
             <button
               type="button"
               onClick={clearFilters}
-              className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
               <X className="size-3" />
               ล้างตัวกรอง
             </button>
           )}
         </div>
-
-        {usedSubjects.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] uppercase tracking-wide text-muted-foreground font-medium pr-1">
-              วิชา
-            </span>
-            <FilterPill
-              active={subjectId === null}
-              onClick={() => setSubjectId(null)}
-              reduced={reduced}
-            >
-              ทั้งหมด
-            </FilterPill>
-            {usedSubjects.map((s) => (
-              <FilterPill
-                key={s.id}
-                active={subjectId === s.id}
-                onClick={() => setSubjectId(subjectId === s.id ? null : s.id)}
-                color={s.color}
-                reduced={reduced}
-              >
-                <span
-                  className="size-1.5 rounded-full"
-                  style={{ backgroundColor: subjectId === s.id ? '#0a0a0a' : s.color }}
-                />
-                {s.name}
-              </FilterPill>
-            ))}
-          </div>
-        )}
-
-        {usedWeeks.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] uppercase tracking-wide text-muted-foreground font-medium pr-1">
-              สัปดาห์
-            </span>
-            <FilterPill
-              active={week === null}
-              onClick={() => setWeek(null)}
-              reduced={reduced}
-            >
-              ทั้งหมด
-            </FilterPill>
-            {usedWeeks.map((w) => (
-              <FilterPill
-                key={w}
-                active={week === w}
-                onClick={() => setWeek(week === w ? null : w)}
-                reduced={reduced}
-              >
-                W{w}
-              </FilterPill>
-            ))}
-          </div>
-        )}
-      </div>
+      </motion.div>
 
       {sorted.length === 0 ? (
         <div className="text-sm text-muted-foreground py-12 text-center border border-dashed border-border rounded-2xl">
@@ -494,9 +448,6 @@ function AssignmentRow({
             {subject?.name ?? a.subject_id}
           </span>
           <span className="text-xs text-muted-foreground">คาบ {a.assigned_period}</span>
-          {week != null && (
-            <span className="text-xs text-muted-foreground">· W{week}</span>
-          )}
           {isOverdue && (
             <span className="inline-flex items-center gap-1 text-xs text-red-400 font-medium">
               <span className="relative flex size-1.5">

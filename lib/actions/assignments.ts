@@ -30,6 +30,8 @@ export async function addAssignment(_prev: unknown, formData: FormData) {
     assigned_period: formData.get('assigned_period'),
     due_date: formData.get('due_date'),
   }
+  
+  console.log(raw)
 
   const parsed = AssignmentSchema.safeParse(raw)
   if (!parsed.success) {
