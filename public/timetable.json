@@ -1,0 +1,85 @@
+{
+  "term_config": {
+    "start_date": "2026-05-18",
+    "total_weeks": 20
+  },
+  "subjects": [
+    { "id": "ท32101", "name": "ภาษาไทย 3", "color": "#f97316", "icon": "book-marked" },
+    { "id": "ค32111", "name": "คณิตศาสตร์ 3", "color": "#f43f5e", "icon": "calculator" },
+    { "id": "ว32181", "name": "วิทย์ฯ กายภาพ (เคมี)", "color": "#3b82f6", "icon": "beaker" },
+    { "id": "ว32182", "name": "วิทยาศาสตร์เทคโนโลยี 2", "color": "#8b5cf6", "icon": "cpu" },
+    { "id": "ส32101", "name": "สังคมศึกษา 2", "color": "#f59e0b", "icon": "globe" },
+    { "id": "ศ32101", "name": "ทัศนศิลป์", "color": "#ec4899", "icon": "palette" },
+    { "id": "อ32101", "name": "ภาษาอังกฤษ 3", "color": "#d946ef", "icon": "languages" },
+    { "id": "ค32201", "name": "คณิตศาสตร์เพิ่มเติม 3", "color": "#ef4444", "icon": "variable" },
+    { "id": "ว32203", "name": "ฟิสิกส์ 3", "color": "#06b6d4", "icon": "orbit" },
+    { "id": "ว32223", "name": "เคมี 3", "color": "#2563eb", "icon": "test-tube-2" },
+    { "id": "ว32243", "name": "ชีววิทยา 3", "color": "#10b981", "icon": "dna" },
+    { "id": "ว32281", "name": "อินเทอร์เน็ตของสรรพสิ่ง", "color": "#14b8a6", "icon": "wifi" },
+    { "id": "ว32282", "name": "วิทยาการข้อมูล", "color": "#6366f1", "icon": "database" },
+    { "id": "พ30203", "name": "ฟุตซอล", "color": "#22c55e", "icon": "trophy" },
+    { "id": "อ32201", "name": "อังกฤษ อ่าน-เขียน", "color": "#a855f7", "icon": "pen-tool" },
+    { "id": "ก31901", "name": "แนะแนว", "color": "#94a3b8", "icon": "compass" },
+    { "id": "HOMEROOM", "name": "โฮมรูม", "color": "#ffffff66", "icon": "door-open" },
+    { "id": "CLUB", "name": "ชุมนุม", "color": "#2dd4bf", "icon": "users" },
+    { "id": "MEETING", "name": "ประชุมระดับ", "color": "#475569", "icon": "presentation" },
+    { "id": "LUNCH", "name": "พักกลางวัน", "color": "#ffffff33", "icon": "utensils" }
+  ],
+  "schedule": {
+    "monday": [
+      { "period": 1, "subject_id": "ว32203", "room": "313" },
+      { "period": 2, "subject_id": "ว32203", "room": "313" },
+      { "period": 3, "subject_id": "อ32101", "room": "913" },
+      { "period": 4, "subject_id": "ส32101", "room": "7408" },
+      { "period": 5, "subject_id": "LUNCH", "room": "Canteen" },
+      { "period": 6, "subject_id": "ว32243", "room": "323" },
+      { "period": 7, "subject_id": "ค32201", "room": "534" },
+      { "period": 8, "subject_id": "ว32223", "room": "331" },
+      { "period": 9, "subject_id": "ว32282", "room": "232" },
+      { "period": 10, "subject_id": "ว32282", "room": "232" }
+    ],
+    "tuesday": [
+      { "period": 1, "subject_id": "ค32201", "room": "544" },
+      { "period": 2, "subject_id": "ค32201", "room": "544" },
+      { "period": 3, "subject_id": "อ32201", "room": "912" },
+      { "period": 4, "subject_id": "ค32111", "room": "543" },
+      { "period": 5, "subject_id": "LUNCH", "room": "Canteen" },
+      { "period": 6, "subject_id": "อ32101", "room": "924" },
+      { "period": 7, "subject_id": "ว32243", "room": "323" },
+      { "period": 8, "subject_id": "ว32243", "room": "323" },
+      { "period": 9, "subject_id": "CLUB", "room": "-" }
+    ],
+    "wednesday": [
+      { "period": 1, "subject_id": "HOMEROOM", "room": "231" },
+      { "period": 2, "subject_id": "ว32203", "room": "311" },
+      { "period": 3, "subject_id": "ท32101", "room": "423" },
+      { "period": 4, "subject_id": "ศ32101", "room": "532" },
+      { "period": 5, "subject_id": "LUNCH", "room": "Canteen" },
+      { "period": 6, "subject_id": "ว32181", "room": "331" },
+      { "period": 7, "subject_id": "ว32181", "room": "331" },
+      { "period": 8, "subject_id": "ว32281", "room": "236" },
+      { "period": 9, "subject_id": "ว32281", "room": "236" }
+    ],
+    "thursday": [
+      { "period": 1, "subject_id": "ค32201", "room": "517" },
+      { "period": 2, "subject_id": "ค32111", "room": "543" },
+      { "period": 3, "subject_id": "ว32181", "room": "333" },
+      { "period": 4, "subject_id": "อ32201", "room": "914" },
+      { "period": 5, "subject_id": "LUNCH", "room": "Canteen" },
+      { "period": 6, "subject_id": "ว32182", "room": "211" },
+      { "period": 7, "subject_id": "ว32182", "room": "211" },
+      { "period": 8, "subject_id": "ส32101", "room": "7408" },
+      { "period": 9, "subject_id": "MEETING", "room": "-" }
+    ],
+    "friday": [
+      { "period": 1, "subject_id": "ก31901", "room": "214" },
+      { "period": 2, "subject_id": "ท32101", "room": "423" },
+      { "period": 3, "subject_id": "ว32223", "room": "331" },
+      { "period": 4, "subject_id": "ว32223", "room": "331" },
+      { "period": 5, "subject_id": "LUNCH", "room": "Canteen" },
+      { "period": 6, "subject_id": "ค32111", "room": "548" },
+      { "period": 7, "subject_id": "ศ32101", "room": "532" },
+      { "period": 8, "subject_id": "พ30203", "room": "1125" }
+    ]
+  }
+}
