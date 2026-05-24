@@ -3,7 +3,8 @@
 import { useState, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
-import { LogOut, X, CalendarDays, ChevronDown } from 'lucide-react'
+import { LogOut, X, CalendarDays, ChevronDown, Calendar } from 'lucide-react'
+import Link from 'next/link'
 import { AssignmentCard } from '@/components/student/AssignmentCard'
 import { SubjectFilter } from '@/components/student/SubjectFilter'
 import { StudentCalendar } from '@/components/student/StudentCalendar'
@@ -283,6 +284,13 @@ export function DashboardClient({ studentId, studentName }: DashboardClientProps
             <span className="font-semibold tracking-tight">wc20works</span>
           </div>
           <div className="flex items-center gap-2">
+            <Link
+              href="/timetable"
+              className="inline-flex items-center gap-1.5 px-3 h-9 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors cursor-pointer"
+            >
+              <Calendar className="size-4" />
+              <span className="hidden sm:inline">ตารางเรียน</span>
+            </Link>
             <span className="text-xs font-medium text-muted-foreground bg-secondary rounded-full px-3 py-1">
               {studentId}
             </span>

@@ -4,7 +4,7 @@ import { AssignmentForm } from '@/components/admin/AssignmentForm'
 import { ClassProgressCard } from '@/components/admin/ClassProgressCard'
 import { AdminAssignmentsList } from '@/components/admin/AdminAssignmentsList'
 import { logout } from '@/lib/actions/auth'
-import { LogOut, ClipboardList, Settings, Plus, Users, ListChecks } from 'lucide-react'
+import { LogOut, ClipboardList, Settings, Plus, Users, ListChecks, Calendar } from 'lucide-react'
 import Link from 'next/link'
 import { SectionHeader } from '@/components/ui/section-header'
 import { Greeting } from '@/components/ui/greeting'
@@ -28,6 +28,13 @@ export default async function AdminPage() {
             </span>
           </div>
           <nav className="flex items-center gap-1">
+            <Link
+              href="/timetable"
+              className="inline-flex items-center gap-1.5 px-3 h-9 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors cursor-pointer"
+            >
+              <Calendar className="size-4" />
+              <span className="hidden sm:inline">ตารางเรียน</span>
+            </Link>
             <Link
               href="/admin/progress"
               className="inline-flex items-center gap-1.5 px-3 h-9 text-sm text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors cursor-pointer"
